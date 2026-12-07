@@ -1,16 +1,80 @@
-# React + Vite
+# DNS Management System - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite web application for managing domains, DNS records, DNS lookups, DNSSEC information, and query logs. Backend integration with the Flask API is in progress.
 
-Currently, two official plugins are available:
+## Features
+- **Dashboard:** Overview of DNS server status, domains, records, and queries
+- **Domain Management:** Add, view, and delete domains
+- **DNS Records:** Add and view DNS records (A, AAAA, CNAME, MX, NS, TXT)
+- **DNS Lookup:** Search a domain and record type
+- **DNSSEC:** View DNSSEC security status
+- **Query Logs:** View DNS query history
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> **Note:** Currently the app uses sample data. Real data will be loaded once it is connected to the backend API.
 
-## React Compiler
+## Tech Stack
+- React & Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React Icons
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
+- [Node.js](https://nodejs.org/) (LTS version)
+- [Git](https://git-scm.com/)
 
-## Expanding the Oxlint configuration
+## Installation and Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/mim241/DNS-fronted.git
+   cd DNS-fronted
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open the app in your browser:
+   ```
+   http://localhost:5173
+   ```
+
+## Build for Production
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+```text
+src/
+├── components/   # Sidebar, Navbar
+├── pages/        # Dashboard, Domains, Records, DNSLookup, DNSSEC, Logs
+├── services/     # API connection (api.js)
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+## Backend Connection
+Set the backend address in `src/services/api.js`:
+
+```javascript
+baseURL: "http://<backend-ip>:5000/api"
+```
+
+## Pages
+| Page | Route |
+| ---- | ----- |
+| Dashboard | `/` |
+| Domains | `/domains` |
+| DNS Records | `/records` |
+| DNS Lookup | `/lookup` |
+| DNSSEC | `/dnssec` |
+| Query Logs | `/logs` |
